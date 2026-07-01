@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+.signup {
+  box-shadow: 0px 4px 44px -1px rgba(0, 0, 0, 0.07);
+  padding: 2rem 1.25rem 10rem;
+  position: relative;
+
+  @variant lg {
+    padding: 2rem 0 5rem 4rem;
+  }
+}
+
+.signup .signup-image {
+  position: absolute;
+  margin-top: 28px;
+
+  @variant max-lg {
+    width: 215px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  @variant lg {
+    bottom: 10px;
+    right: 12px;
+    width: 301px;
+  }
+}
+
+.field-wrapper {
+  margin-top: 30px;
+
+  @variant lg {
+    display: grid;
+    border-bottom: 1px dashed rgba(104, 104, 104, 1);
+    grid-template-columns: repeat(2, 50%);
+    column-gap: 40px;
+    row-gap: 2rem;
+    padding-bottom: 55px;
+    margin-top: 40px;
+    margin-bottom: 45px;
+  }
+}
+
+.errors {
+  position: absolute;
+  top: 3rem;
+  @apply text-xs text-red-500;
+}
+
+.field {
+  border: 1px solid rgba(104, 104, 104, 1);
+  font-family: var(--font-exo);
+  font-weight: 400;
+  font-size: 1.3125rem;
+  background: white;
+  outline: none;
+  color: black;
+  @apply px-3 py-3 text-sm focus:outline-none;
+
+  @variant max-lg {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.field::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+.field:focus {
+  border: 1px inset solid black;
+  color: black;
+}
+
+.submit-button {
+  background-color: rgba(78, 153, 205, 1);
+  color: white;
+  cursor: pointer;
+  margin-top: 34px;
+  width: 173px;
+  height: 52px;
+
+  @variant max-lg {
+    margin: 2rem auto 0;
+    display: block;
+  }
+}
+
+.inline-link {
+  color: black;
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+
+.inline-link:hover {
+  color: var(--color-blue-800);
+}
+
+.hidden-label {
+  @apply sr-only text-sm font-medium text-gray-700;
+}
+
+/* Style the input container and hide default behavior */
+input[type="date"] {
+  position: relative;
+  color: black;
+}
+
+/* Force the custom placeholder text over the empty input */
+input[type="date"]::before {
+  content: attr(placeholder);
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  background: white;
+  width: calc(100% - 40px);
+  pointer-events: none;
+}
+
+/* Hide the custom placeholder text when focused or when a valid date is chosen */
+input[type="date"]:focus::before,
+input[type="date"]:valid::before {
+  display: none;
+}
